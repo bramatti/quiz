@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periodismo bajo presión – Cuestionario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #f5f0e8;
+    --cream: #ede7d6;
+    --red: #c0392b;
+    --red-dark: #96281b;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --muted: #7a6e5f;
+    --success: #1e6b3c;
+    --success-bg: #e8f5ee;
+    --error-bg: #fdf0ef;
+    --border: #ccc0aa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 4rem;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(184,134,11,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(192,57,43,0.05) 0%, transparent 60%);
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    width: 100%;
+    max-width: 720px;
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 3px double var(--border);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .masthead-tag {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .masthead h1 em {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .masthead p {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-shadow: 0 2px 12px rgba(26,16,8,0.07), 4px 4px 0 var(--cream);
+    padding: 2rem 2.2rem;
+    position: relative;
+    animation: fadeSlide 0.35s ease both;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    transition: width 0.4s ease;
+    border-radius: 2px;
+  }
+
+  .progress-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.6rem;
+    font-size: 0.92rem;
+  }
+
+  .data-table th {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.5rem 0.6rem 0.4rem;
+    border-bottom: 2px solid var(--border);
+    text-align: left;
+  }
+
+  .data-table td {
+    padding: 0.7rem 0.6rem;
+    border-bottom: 1px solid var(--cream);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table td:first-child {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    width: 130px;
+    padding-right: 1rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    border-radius: 1px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-green  { background: #d4edda; color: #1e6b3c; }
+  .badge-yellow { background: #fff3cd; color: #856404; }
+  .badge-orange { background: #ffe0cc; color: #a04000; }
+  .badge-red    { background: #f8d7da; color: #842029; }
+  .badge-gray   { background: #e9ecef; color: #495057; }
+
+  /* ── QUESTION ── */
+  .question-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.4rem; }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.97rem;
+    color: var(--ink);
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(184,134,11,0.04);
+  }
+
+  .option-btn .letter {
+    width: 1.6rem;
+    height: 1.6rem;
+    min-width: 1.6rem;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) .letter {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .option-btn.correct .letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: var(--error-bg);
+  }
+
+  .option-btn.wrong .letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    padding: 0.9rem 1.1rem;
+    border-radius: 2px;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+    display: none;
+    border-left: 4px solid;
+    animation: fadeSlide 0.25s ease both;
+  }
+
+  .feedback.show { display: block; }
+
+  .feedback.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #1e6b3c;
+  }
+
+  .feedback.wrong {
+    border-color: var(--red);
+    background: var(--error-bg);
+    color: var(--red-dark);
+  }
+
+  .feedback strong { font-weight: 700; }
+
+  /* ── NEXT BUTTON ── */
+  .btn-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.15s;
+    display: none;
+  }
+
+  .btn-next.show { display: inline-flex; }
+
+  .btn-next:hover { background: var(--red); }
+
+  .btn-next svg { width: 1rem; height: 1rem; }
+
+  /* ── RESULTS ── */
+  .results-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .score-ring {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 1rem;
+  }
+
+  .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+  .score-ring circle {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  .score-ring .track { stroke: var(--cream); }
+  .score-ring .fill  { stroke: var(--red); transition: stroke-dashoffset 1s ease; }
+
+  .score-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .score-number span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+
+  .results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .results-subtitle {
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+  }
+
+  .results-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    background: var(--cream);
+    border-radius: 2px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .result-item .ri-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .result-item .ri-country { font-weight: 700; }
+
+  .btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-whatsapp:hover { background: #1ebe5d; }
+
+  .btn-restart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.93rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .btn-restart:hover { border-color: var(--ink); }
+
+  /* ── SOURCE ── */
+  .source-note {
+    margin-top: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  /* ── LOADING ── */
+  #loading {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .spinner {
+    width: 2rem; height: 2rem;
+    border: 3px solid var(--cream);
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 1rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── START SCREEN ── */
+  #start-screen { text-align: center; padding: 1rem 0; }
+
+  .start-deco {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .start-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .start-info-item {
+    text-align: center;
+  }
+
+  .start-info-item strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--red);
+  }
+
+  .start-info-item span {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-start:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  @media (max-width: 600px) {
+    .card { padding: 1.5rem 1.2rem; }
+    .data-table td:first-child { width: 90px; font-size: 0.68rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <span class="masthead-tag">Cuestionario interactivo</span>
+  <h1>Periodismo<br>bajo <em>presión</em></h1>
+  <p>Ponga a prueba sus conocimientos sobre la libertad de informar en 23 países de América y el Caribe.</p>
+</div>
+
+<div class="card" id="app">
+  <div id="loading">
+    <div class="spinner"></div>
+    Cargando datos…
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────────
+const TSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTwRT6eTI5Ahw5bf1W0jbS6gMgS3fg5dPgmKIPMhGZ1fQugK4mfMbpsxfhQcEYvojOQHBgOda6qgLG4/pub?gid=0&single=true&output=tsv';
+const QUIZ_URL = window.location.href;
+const TOTAL_Q  = 10;
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let allCountries   = [];
+let questions      = [];
+let current        = 0;
+let score          = 0;
+let answered       = false;
+let usedCorrect    = new Set();   // países ya usados como respuesta correcta
+let results        = [];
+
+// ── FETCH DATA ───────────────────────────────────────────────────────────────
+async function fetchData() {
+  try {
+    const res  = await fetch(TSV_URL);
+    const text = await res.text();
+    parseTSV(text);
+    buildQuiz();
+    renderStart();
+  } catch (e) {
+    document.getElementById('app').innerHTML =
+      `<p style="color:var(--red);text-align:center">Error al cargar los datos.<br><small>${e.message}</small></p>`;
+  }
+}
+
+function parseTSV(text) {
+  const rows = text.trim().split('\n').map(r => r.split('\t'));
+  // row 0 = headers, rows 1+ = data
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[0] || !r[0].trim()) continue;
+    allCountries.push({
+      pais:      r[0].trim(),
+      nivel:     r[1] ? r[1].trim() : '',
+      evolucion: r[2] ? r[2].trim() : '',
+      situacion: r[3] ? r[3].trim() : ''
+    });
+  }
+}
+
+// ── BUILD QUIZ ───────────────────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuiz() {
+  const pool = shuffle(allCountries).slice(0, TOTAL_Q);   // 10 preguntas distintas
+  usedCorrect = new Set(pool.map(c => c.pais));            // todos los correctos
+
+  questions = pool.map((correct, idx) => {
+    // distractores: países que NO son respuestas correctas del cuestionario
+    const distractors = shuffle(
+      allCountries.filter(c => !usedCorrect.has(c.pais))
+    ).slice(0, 2);
+
+    const options = shuffle([correct, ...distractors]);
+    return { correct, options };
+  });
+}
+
+// ── BADGE ────────────────────────────────────────────────────────────────────
+function nivelBadge(nivel) {
+  const n = (nivel || '').toLowerCase();
+  if (n.includes('plena') || n.includes('con libertad'))
+    return `<span class="badge badge-green">${nivel}</span>`;
+  if (n.includes('satisfacto'))
+    return `<span class="badge badge-yellow">${nivel}</span>`;
+  if (n.includes('moderada') || n.includes('notable'))
+    return `<span class="badge badge-orange">${nivel}</span>`;
+  if (n.includes('difícil') || n.includes('muy grave') || n.includes('grave') || n.includes('crítica'))
+    return `<span class="badge badge-red">${nivel}</span>`;
+  return `<span class="badge badge-gray">${nivel}</span>`;
+}
+
+// ── RENDER START ─────────────────────────────────────────────────────────────
+function renderStart() {
+  document.getElementById('app').innerHTML = `
+    <div id="start-screen">
+      <div class="start-deco">📰</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem">
+        ¿Cuánto sabe sobre la libertad de prensa en América?
+      </h2>
+      <p style="color:var(--muted);font-style:italic;font-size:0.95rem;max-width:440px;margin:0 auto;line-height:1.6">
+        Se le mostrarán datos reales sobre la situación de un país. Su tarea: identificar de qué país se trata.
+      </p>
+      <div class="start-info">
+        <div class="start-info-item"><strong>10</strong><span>preguntas</span></div>
+        <div class="start-info-item"><strong>23</strong><span>países</span></div>
+        <div class="start-info-item"><strong>~5'</strong><span>duración</span></div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">
+        Comenzar el cuestionario
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="source-note">
+        Datos: Índice Chapultepec de Libertad de Expresión<br>
+        Sociedad Interamericana de Prensa · Universidad Católica Andrés Bello (Venezuela)
+      </div>
+    </div>
+  `;
+}
+
+// ── START QUIZ ───────────────────────────────────────────────────────────────
+function startQuiz() {
+  current = 0; score = 0; results = [];
+  buildQuiz();
+  renderQuestion();
+}
+
+// ── RENDER QUESTION ───────────────────────────────────────────────────────────
+function renderQuestion() {
+  answered = false;
+  const q   = questions[current];
+  const c   = q.correct;
+  const pct = Math.round((current / TOTAL_Q) * 100);
+
+  const letters = ['A', 'B', 'C'];
+  const optionsHTML = q.options.map((o, i) => `
+    <button class="option-btn" onclick="selectOption(this, '${o.pais}')">
+      <span class="letter">${letters[i]}</span>
+      ${o.pais}
+    </button>
+  `).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span class="progress-label">Pregunta ${current + 1} de ${TOTAL_Q}</span>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Campo</th>
+          <th>Información</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Nivel de libertad</td><td>${nivelBadge(c.nivel)}</td></tr>
+        <tr><td>Evolución reciente</td><td>${c.evolucion}</td></tr>
+        <tr><td>Situación</td><td>${c.situacion}</td></tr>
+      </tbody>
+    </table>
+
+    <span class="question-label">Pregunta ${current + 1}</span>
+    <div class="question-text">¿Estamos hablando de qué país?</div>
+
+    <div class="options">${optionsHTML}</div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+      ${current + 1 < TOTAL_Q
+        ? `Siguiente pregunta (${current + 2} de ${TOTAL_Q})`
+        : 'Ver resultados'}
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  `;
+}
+
+// ── SELECT OPTION ─────────────────────────────────────────────────────────────
+function selectOption(btn, selectedPais) {
+  if (answered) return;
+  answered = true;
+
+  const q        = questions[current];
+  const correct  = q.correct.pais;
+  const isRight  = selectedPais === correct;
+
+  if (isRight) score++;
+  results.push({ question: current + 1, correct: correct, selected: selectedPais, ok: isRight });
+
+  // highlight buttons
+  document.querySelectorAll('.option-btn').forEach(b => {
+    b.disabled = true;
+    const label = b.textContent.trim().replace(/^[A-C]\s*/, '');
+    if (label === correct) b.classList.add('correct');
+    else if (label === selectedPais) b.classList.add('wrong');
+  });
+
+  // feedback
+  const fb = document.getElementById('feedback');
+  if (isRight) {
+    fb.className = 'feedback correct show';
+    fb.innerHTML = `<strong>¡Correcto!</strong> Siga a la próxima pregunta y al final vea cuántos puntos logra alcanzar.`;
+  } else {
+    fb.className = 'feedback wrong show';
+    fb.innerHTML = `<strong>¡No!</strong> El país es <strong>${correct}</strong>. Siga a la próxima pregunta y al final vea cuántos puntos logra alcanzar.`;
+  }
+
+  document.getElementById('btn-next').classList.add('show');
+}
+
+// ── NEXT QUESTION ─────────────────────────────────────────────────────────────
+function nextQuestion() {
+  current++;
+  if (current >= TOTAL_Q) {
+    renderResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ── RENDER RESULTS ────────────────────────────────────────────────────────────
+function renderResults() {
+  const pct     = Math.round((score / TOTAL_Q) * 100);
+  const circum  = 2 * Math.PI * 44; // r=44
+  const dash    = (score / TOTAL_Q) * circum;
+
+  let title, subtitle;
+  if (score === TOTAL_Q)      { title = '¡Perfecto!';           subtitle = 'Domina completamente el tema.'; }
+  else if (score >= 8)        { title = '¡Excelente resultado!';subtitle = 'Tiene un conocimiento sólido.'; }
+  else if (score >= 6)        { title = '¡Buen trabajo!';       subtitle = 'Conoce bien la realidad regional.'; }
+  else if (score >= 4)        { title = 'Resultado regular';    subtitle = 'Puede mejorar con más información.'; }
+  else                        { title = 'Mucho por aprender';   subtitle = 'La libertad de prensa merece atención.'; }
+
+  const breakdownHTML = results.map(r => `
+    <div class="result-item">
+      <span class="ri-icon">${r.ok ? '✅' : '❌'}</span>
+      <div>
+        <span class="ri-country">${r.correct}</span>
+        ${!r.ok ? `<span style="color:var(--muted);font-size:0.85rem"> · Respondió: ${r.selected}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  const waText = encodeURIComponent(
+    `¿Has visto las últimas noticias sobre la libertad de prensa en 23 países de América? He acertado ${score} de 10 preguntas sobre el tema y te reto a que también respondas al cuestionario. ${QUIZ_URL}`
+  );
+  const waURL = `https://wa.me/?text=${waText}`;
+
+  document.getElementById('app').innerHTML = `
+    <div class="results-header">
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="44" stroke-dasharray="${circum}" stroke-dashoffset="0"/>
+          <circle class="fill"  cx="50" cy="50" r="44"
+            stroke-dasharray="${circum}"
+            stroke-dashoffset="${circum - dash}"
+            id="ring-fill"/>
+        </svg>
+      </div>
+      <div class="score-number">${score} <span>/ ${TOTAL_Q}</span></div>
+      <div class="results-title">${title}</div>
+      <div class="results-subtitle">${subtitle}</div>
+    </div>
+
+    <div class="results-breakdown">${breakdownHTML}</div>
+
+    <a class="btn-whatsapp" href="${waURL}" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+      </svg>
+      Retar amigos por WhatsApp
+    </a>
+    <button class="btn-restart" onclick="startQuiz()">
+      🔄 Volver a intentarlo
+    </button>
+
+    <div class="source-note">
+      Datos: <strong>Índice Chapultepec de Libertad de Expresión</strong><br>
+      Sociedad Interamericana de Prensa · Universidad Católica Andrés Bello (Venezuela)
+    </div>
+  `;
+
+  // Animate ring
+  setTimeout(() => {
+    const el = document.getElementById('ring-fill');
+    if (el) el.style.strokeDashoffset = circum - dash;
+  }, 100);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+fetchData();
+</script>
+</body>
+</html>
